@@ -1,9 +1,9 @@
 <template>
     <div>
-        <div class="flex justify-between items-center mb-6">
-            <h2 class="text-2xl font-bold">Product Management</h2>
-            <button @click="openModal()" class="flex items-center bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors duration-200">
-                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <h2 class="ui-h2">Product Management</h2>
+            <button @click="openModal()" class="ui-btn ui-btn-primary">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 20px; height: 20px; margin-right: 8px;">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
                 </svg>
                 Add New Product
@@ -11,85 +11,150 @@
         </div>
 
         <!-- Filters -->
-        <div class="mb-4">
-            <label for="category_filter" class="block text-sm font-medium text-gray-700">Filter by Category</label>
-            <select id="category_filter" v-model="selectedCategory" class="mt-1 block w-full md:w-1/3 lg:w-1/4 pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm rounded-md">
+        <div class="ui-card" style="margin-bottom: 24px; padding: 16px;">
+            <label for="category_filter" class="ui-label">Filter by Category</label>
+            <select id="category_filter" v-model="selectedCategory" class="ui-input" style="max-width: 300px;">
                 <option :value="null">All Categories</option>
                 <option v-for="category in categories" :key="category.id" :value="category.id">{{ category.name }}</option>
             </select>
         </div>
 
         <!-- Table -->
-        <div class="bg-white rounded-lg shadow-md overflow-hidden">
-            <div v-if="loading" class="text-center p-8">
-                <p class="text-gray-500">Loading products...</p>
+        <div class="ui-card" style="padding: 0; overflow: hidden;">
+            <div v-if="loading" style="text-align: center; padding: 32px;">
+                <p style="color: var(--color-steel);">Loading products...</p>
             </div>
-            <div v-else-if="error" class="text-center p-8 bg-red-50">
-                <p class="text-red-600 font-medium">{{ error }}</p>
+            <div v-else-if="error" style="text-align: center; padding: 32px; background-color: var(--color-brand-red);">
+                <p style="color: var(--color-danger); font-weight: 500;">{{ error }}</p>
             </div>
-            <table v-else-if="products.length > 0" class="min-w-full divide-y divide-gray-200">
-                <thead class="bg-gray-50">
-                    <tr>
-                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Name</th>
-                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Category</th>
-                        <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Price</th>
-                        <th scope="col" class="relative px-6 py-3">
-                            <span class="sr-only">Actions</span>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="bg-white divide-y divide-gray-200">
-                    <tr v-for="product in products" :key="product.id" class="hover:bg-gray-50 transition-colors">
-                        <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{{ product.name }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{{ product.category.name }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">Rp {{ parseFloat(product.price).toLocaleString('id-ID') }}</td>
-                        <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium space-x-2">
-                            <button @click="openModal(product)" class="p-2 rounded-full text-blue-600 hover:bg-blue-100 transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
-                            </button>
-                            <button @click="deleteProduct(product.id)" class="p-2 rounded-full text-red-600 hover:bg-red-100 transition-colors">
-                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.134-2.09-2.134H8.09a2.09 2.09 0 0 0-2.09 2.134v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
-                            </button>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            <div v-else class="text-center p-8">
-                <p class="text-gray-500">No products found for the selected category.</p>
+            <div v-else-if="products.length > 0" class="ui-table-container" style="border: none; border-radius: 0;">
+                <table class="ui-table">
+                    <thead style="background-color: var(--color-surface-soft);">
+                        <tr>
+                            <th style="width: 50px;">Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th style="position: relative; width: 100px;">
+                                <span class="sr-only">Actions</span>
+                            </th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="product in products" :key="product.id" class="ui-table-row">
+                            <td>
+                                <div style="width: 40px; height: 40px; border-radius: 4px; overflow: hidden; background-color: var(--color-surface-soft); display: flex; align-items: center; justify-content: center;">
+                                    <img v-if="product.image" :src="product.image" alt="Product" style="width: 100%; height: 100%; object-fit: cover;">
+                                    <span v-else style="color: var(--color-steel); font-size: 10px;">No Img</span>
+                                </div>
+                            </td>
+                            <td style="font-weight: 500;">{{ product.name }}</td>
+                            <td>{{ product.category.name }}</td>
+                            <td>Rp {{ parseFloat(product.price).toLocaleString('id-ID') }}</td>
+                            <td style="text-align: right;">
+                                <div style="display: flex; justify-content: flex-end; gap: 8px;">
+                                    <button @click="openModal(product)" class="ui-icon-btn" style="color: var(--color-brand-blue);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 20px; height: 20px;"><path stroke-linecap="round" stroke-linejoin="round" d="m16.862 4.487 1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L10.582 16.07a4.5 4.5 0 0 1-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 0 1 1.13-1.897l8.932-8.931Zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0 1 15.75 21H5.25A2.25 2.25 0 0 1 3 18.75V8.25A2.25 2.25 0 0 1 5.25 6H10" /></svg>
+                                    </button>
+                                    <button @click="deleteProduct(product.id)" class="ui-icon-btn" style="color: var(--color-danger);">
+                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 20px; height: 20px;"><path stroke-linecap="round" stroke-linejoin="round" d="m14.74 9-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 0 1-2.244 2.077H8.084a2.25 2.25 0 0 1-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 0 0-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 0 1 3.478-.397m7.5 0v-.916c0-1.18-.91-2.134-2.09-2.134H8.09a2.09 2.09 0 0 0-2.09 2.134v.916m7.5 0a48.667 48.667 0 0 0-7.5 0" /></svg>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div v-else style="text-align: center; padding: 32px;">
+                <p style="color: var(--color-steel);">No products found for the selected category.</p>
             </div>
         </div>
 
         <!-- Modal -->
-        <div v-if="showModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 overflow-y-auto h-full w-full flex items-center justify-center z-20">
-            <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-md mx-4">
-                <h3 class="text-lg font-bold mb-6">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h3>
+        <div v-if="showModal" class="ui-modal-backdrop">
+            <div class="ui-modal">
+                <h3 class="ui-h3" style="margin-bottom: 24px;">{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h3>
                 <form @submit.prevent="handleSubmit">
-                    <div class="grid grid-cols-1 gap-6">
+                    <div style="display: flex; flex-direction: column; gap: 16px;">
                         <div>
-                            <label for="name" class="block text-sm font-medium text-gray-700">Name</label>
-                            <input id="name" v-model="form.name" type="text" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" required>
+                            <label for="name" class="ui-label">Name</label>
+                            <input id="name" v-model="form.name" type="text" class="ui-input" required>
                         </div>
                         <div>
-                            <label for="price" class="block text-sm font-medium text-gray-700">Price</label>
-                            <input id="price" v-model="form.price" type="number" step="1" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" required>
+                            <label for="price" class="ui-label">Price</label>
+                            <input id="price" v-model="form.price" type="number" step="1" class="ui-input" required>
                         </div>
                         <div>
-                            <label for="category" class="block text-sm font-medium text-gray-700">Category</label>
-                            <select id="category" v-model="form.category_id" class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" required>
+                            <label for="category" class="ui-label">Category</label>
+                            <select id="category" v-model="form.category_id" class="ui-input" required>
                                 <option :value="null" disabled>Select a category</option>
                                 <option v-for="category in categories" :key="category.id" :value="category.id">{{ category.name }}</option>
                             </select>
                         </div>
+                        <div>
+                            <label for="image" class="ui-label">Product Image (Optional)</label>
+                            <input id="image" type="file" @change="handleFileChange" class="ui-input" accept="image/*" style="padding-top: 8px;">
+                            <small v-if="isEditMode" style="display: block; margin-top: 4px; font-size: 12px; color: var(--color-steel);">Leave blank to keep current image.</small>
+                        </div>
                     </div>
-                    <div class="mt-8 flex justify-end space-x-4">
-                        <button type="button" @click="closeModal" class="bg-gray-200 text-gray-800 font-semibold py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors">Cancel</button>
-                        <button type="submit" class="bg-indigo-600 text-white font-semibold py-2 px-4 rounded-lg hover:bg-indigo-700 transition-colors">{{ isEditMode ? 'Update' : 'Create' }}</button>
+                    <div style="display: flex; justify-content: flex-end; gap: 16px; margin-top: 32px;">
+                        <button type="button" @click="closeModal" class="ui-btn ui-btn-outline">Cancel</button>
+                        <button type="submit" class="ui-btn ui-btn-primary">{{ isEditMode ? 'Update' : 'Create' }}</button>
                     </div>
                 </form>
             </div>
         </div>
     </div>
 </template>
+
+<style scoped>
+.ui-table-row {
+    transition: background-color 0.2s;
+}
+.ui-table-row:hover {
+    background-color: var(--color-surface-soft);
+}
+.ui-icon-btn {
+    display: inline-flex;
+    padding: 8px;
+    border-radius: var(--rounded-full);
+    color: var(--color-steel);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+.ui-icon-btn:hover {
+    background-color: var(--color-surface);
+}
+.ui-modal-backdrop {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: rgba(5, 0, 56, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 20;
+    overflow-y: auto;
+}
+.ui-modal {
+    background-color: var(--color-canvas);
+    padding: var(--spacing-xxl);
+    border-radius: var(--rounded-xl);
+    width: 100%;
+    max-width: 440px;
+    margin: 16px;
+    box-shadow: rgba(5, 0, 56, 0.12) 0px 16px 48px -8px;
+}
+.ui-label {
+    display: block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-ink);
+    margin-bottom: 4px;
+}
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+</style>
 
 <script setup>
 import { ref, onMounted, watch } from 'vue';
@@ -107,11 +172,19 @@ const form = ref({
     id: null,
     name: '',
     price: '',
-    category_id: null
+    category_id: null,
+    image: null
 });
 
 const resetForm = () => {
-    form.value = { id: null, name: '', price: '', category_id: null };
+    form.value = { id: null, name: '', price: '', category_id: null, image: null };
+    // Clear file input if exists
+    const fileInput = document.getElementById('image');
+    if (fileInput) fileInput.value = '';
+};
+
+const handleFileChange = (event) => {
+    form.value.image = event.target.files[0];
 };
 
 const fetchProducts = async () => {
@@ -165,10 +238,24 @@ const closeModal = () => {
 
 const handleSubmit = async () => {
     try {
+        const formData = new FormData();
+        formData.append('name', form.value.name);
+        formData.append('price', form.value.price);
+        formData.append('category_id', form.value.category_id);
+        
+        if (form.value.image) {
+            formData.append('image', form.value.image);
+        }
+
         if (isEditMode.value) {
-            await axios.put(`/api/owner/products/${form.value.id}`, form.value);
+            formData.append('_method', 'PUT');
+            await axios.post(`/api/owner/products/${form.value.id}`, formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
         } else {
-            await axios.post('/api/owner/products', form.value);
+            await axios.post('/api/owner/products', formData, {
+                headers: { 'Content-Type': 'multipart/form-data' }
+            });
         }
         await fetchProducts();
         closeModal();

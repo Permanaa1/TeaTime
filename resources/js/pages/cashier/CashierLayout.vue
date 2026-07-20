@@ -1,48 +1,44 @@
 <template>
-    <div class="min-h-screen bg-gray-100 font-sans">
-        <nav class="bg-white border-b border-gray-200 sticky top-0 z-10">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex justify-between h-16">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0">
-                            <h1 class="text-2xl font-bold text-indigo-600">TeaTime</h1>
-                        </div>
-                        <div class="hidden sm:ml-10 sm:flex sm:space-x-4">
-                            <router-link to="/cashier" class="nav-link">Transaction</router-link>
-                            <router-link to="/cashier/history" class="nav-link">History</router-link>
-                        </div>
+    <div class="ui-layout">
+        <nav class="ui-navbar">
+            <div class="ui-nav-container">
+                <div class="ui-nav-links">
+                    <router-link to="/cashier" class="ui-logo">TeaTime</router-link>
+                    <div class="hidden sm-flex sm-space-x-4 ml-8">
+                        <router-link to="/cashier" class="ui-nav-link">Transaction</router-link>
+                        <router-link to="/cashier/history" class="ui-nav-link">History</router-link>
                     </div>
-                    <div class="hidden sm:ml-6 sm:flex sm:items-center">
-                        <button @click="logout" class="flex items-center bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
-                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
-                                <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m-3-6-3 3m0 0 3 3m-3-3H21" />
-                            </svg>
-                            Logout
-                        </button>
-                    </div>
-                     <!-- Mobile menu button -->
-                    <div class="-mr-2 flex items-center sm:hidden">
-                        <button @click="isMobileMenuOpen = !isMobileMenuOpen" type="button" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-indigo-500" aria-controls="mobile-menu" aria-expanded="false">
-                            <span class="sr-only">Open main menu</span>
-                            <svg v-if="!isMobileMenuOpen" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                            <svg v-else class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-                            </svg>
-                        </button>
-                    </div>
+                </div>
+                <div class="hidden sm-flex sm-items-center">
+                    <button @click="logout" class="ui-btn ui-btn-primary" style="background-color: var(--color-ink); color: var(--color-on-primary);">
+                         <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m-3-6-3 3m0 0 3 3m-3-3H21" />
+                        </svg>
+                        Logout
+                    </button>
+                </div>
+                 <!-- Mobile menu button -->
+                <div class="-mr-2 flex items-center sm-hidden">
+                    <button @click="isMobileMenuOpen = !isMobileMenuOpen" type="button" class="ui-btn ui-btn-outline" aria-controls="mobile-menu" aria-expanded="false" style="padding: 8px;">
+                        <span class="sr-only">Open main menu</span>
+                        <svg v-if="!isMobileMenuOpen" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                        <svg v-else class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
                 </div>
             </div>
             <!-- Mobile menu, show/hide based on menu state. -->
-            <div v-if="isMobileMenuOpen" class="sm:hidden" id="mobile-menu">
-                <div class="pt-2 pb-3 space-y-1">
-                    <router-link @click="isMobileMenuOpen = false" to="/cashier" class="mobile-nav-link">Transaction</router-link>
-                    <router-link @click="isMobileMenuOpen = false" to="/cashier/history" class="mobile-nav-link">History</router-link>
+            <div v-if="isMobileMenuOpen" class="sm-hidden border-t" style="border-color: var(--color-hairline);" id="mobile-menu">
+                <div class="pt-2 pb-3 space-y-1 px-4 flex-col">
+                    <router-link @click="isMobileMenuOpen = false" to="/cashier" class="ui-nav-link block mb-2">Transaction</router-link>
+                    <router-link @click="isMobileMenuOpen = false" to="/cashier/history" class="ui-nav-link block mb-2">History</router-link>
                 </div>
-                <div class="pt-4 pb-3 border-t border-gray-200">
+                <div class="pt-4 pb-3 border-t" style="border-color: var(--color-hairline);">
                     <div class="flex items-center px-4">
-                         <button @click="logout" class="w-full flex items-center justify-center bg-red-500 hover:bg-red-600 text-white font-medium py-2 px-4 rounded-lg transition-colors duration-200">
+                         <button @click="logout" class="ui-btn ui-btn-primary w-full" style="background-color: var(--color-ink); color: var(--color-on-primary);">
                             <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="w-5 h-5 mr-2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0 0 13.5 3h-6a2.25 2.25 0 0 0-2.25 2.25v13.5A2.25 2.25 0 0 0 7.5 21h6a2.25 2.25 0 0 0 2.25-2.25V15m-3-6-3 3m0 0 3 3m-3-3H21" />
                             </svg>
@@ -53,27 +49,36 @@
             </div>
         </nav>
 
-        <main>
-            <div class="max-w-7xl mx-auto py-8 sm:px-6 lg:px-8">
-                <router-view></router-view>
-            </div>
+        <main class="ui-main-content">
+            <router-view></router-view>
         </main>
     </div>
 </template>
 
-<style>
-.nav-link {
-    @apply text-gray-500 hover:bg-gray-100 hover:text-gray-900 rounded-md px-3 py-2 text-sm font-medium transition-colors duration-200;
+<style scoped>
+/* Specific mobile fixes using vanilla css */
+.block { display: block; }
+.mb-2 { margin-bottom: 8px; }
+.ml-8 { margin-left: 32px; }
+.px-4 { padding-left: 16px; padding-right: 16px; }
+.w-full { width: 100%; }
+.h-6 { height: 24px; }
+.w-6 { width: 24px; }
+.w-5 { width: 20px; }
+.h-5 { height: 20px; }
+.mr-2 { margin-right: 8px; }
+.flex { display: flex; }
+.flex-col { display: flex; flex-direction: column; }
+.items-center { align-items: center; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border-width: 0; }
+@media (min-width: 640px) {
+    .sm-hidden { display: none !important; }
+    .sm-flex { display: flex !important; }
+    .sm-items-center { align-items: center; }
+    .sm-space-x-4 > :not([hidden]) ~ :not([hidden]) { margin-left: 16px; }
 }
-.mobile-nav-link {
-    @apply block pl-3 pr-4 py-2 border-l-4 border-transparent text-base font-medium text-gray-600 hover:bg-gray-50 hover:border-gray-300 hover:text-gray-800;
-}
-.router-link-exact-active {
-    @apply bg-indigo-50 text-indigo-700;
-}
-/* Specificity for mobile active link */
-.mobile-nav-link.router-link-exact-active {
-    @apply bg-indigo-50 border-indigo-500 text-indigo-700;
+@media (max-width: 639px) {
+    .hidden { display: none !important; }
 }
 </style>
 
